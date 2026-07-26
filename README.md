@@ -2,7 +2,9 @@
 
 > A release-readiness decision console that turns scattered engineering signals into an explainable **ship, hold, or mitigate** recommendation.
 
-[Live demo](LIVE_DEMO_URL) · [Source repository](https://github.com/kalyanamdewri/shipscope) · [CI/CD runs](https://github.com/kalyanamdewri/shipscope/actions)
+[Live demo](https://shipscope-eight.vercel.app) · [Source repository](https://github.com/kalyanamdewri/shipscope) · [CI/CD runs](https://github.com/kalyanamdewri/shipscope/actions/workflows/ci-cd.yml)
+
+[![CI/CD](https://github.com/kalyanamdewri/shipscope/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/kalyanamdewri/shipscope/actions/workflows/ci-cd.yml)
 
 ShipScope is built for the moment an engineering manager has to answer: **“Are we ready to release, and what evidence supports that decision?”** It combines deterministic sample delivery signals, transparent scoring, what-if controls, evidence inspection, and a downloadable decision brief in one focused workflow.
 

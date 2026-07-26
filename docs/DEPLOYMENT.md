@@ -32,9 +32,10 @@ The workflow has read-only repository permissions. Preview and production jobs d
    | `VERCEL_ORG_ID` | `orgId` from the linked project |
    | `VERCEL_PROJECT_ID` | `projectId` from the linked project |
 
-6. Configure application variables in Vercel’s **Preview** and **Production** environments rather than copying them into GitHub when the build does not require GitHub-side access.
-7. If the Vercel project is connected to Git, keep native Vercel Git deployment disabled so GitHub Actions remains the only deployer. The repository’s `vercel.json` records that policy.
-8. Optionally require reviewer approval on the GitHub `production` environment for an additional release gate.
+6. Add the non-sensitive GitHub Actions repository variable `NEXT_PUBLIC_SITE_URL` with the canonical production origin. The prebuilt artifact uses it to emit absolute Open Graph and Twitter image URLs.
+7. Mirror `NEXT_PUBLIC_SITE_URL` into Vercel’s **Preview** and **Production** environments for builds initiated outside GitHub Actions. Configure other application variables in Vercel when the build does not require GitHub-side access.
+8. If the Vercel project is connected to Git, keep native Vercel Git deployment disabled so GitHub Actions remains the only deployer. The repository’s `vercel.json` records that policy.
+9. Optionally require reviewer approval on the GitHub `production` environment for an additional release gate.
 
 Never put a secret in `NEXT_PUBLIC_*`; Next.js embeds those values in browser-delivered JavaScript. Do not commit `.vercel/`, tokens, or local environment files.
 
@@ -64,7 +65,15 @@ After adding the secrets:
 4. Merge to `main` only after review.
 5. Confirm the production job targets the merged commit and the smoke check passes.
 6. Open the production URL in a private browsing session to ensure it has no dependency on local authentication or cached assets.
-7. Replace `LIVE_DEMO_URL` and `REPOSITORY_URL` placeholders in `README.md` before sharing the assessment.
+7. Verify the canonical metadata, social-image URL, source link, and workflow link before sharing the assessment.
+
+## Verified assessment deployment
+
+- Production: [shipscope-eight.vercel.app](https://shipscope-eight.vercel.app)
+- Repository: [github.com/kalyanamdewri/shipscope](https://github.com/kalyanamdewri/shipscope)
+- Pipeline evidence: [CI/CD run 30189494765](https://github.com/kalyanamdewri/shipscope/actions/runs/30189494765)
+
+The recorded run installed from the lockfile, passed linting, type-checking, 14 tests with coverage thresholds, and the production build before deploying a prebuilt artifact and smoke-testing its public URL.
 
 ## Rollback
 

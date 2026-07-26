@@ -36,8 +36,8 @@ Machine-executed checks and human judgment are recorded separately. Passing auto
 | Domain tests | 14/14 passed across 3 files |
 | Domain coverage | 100% lines/functions, 98.83% statements, 94.73% branches |
 | Local production-build browser smoke | Guided tour, evidence-to-scenario flow, Checkout 68→28, Billing 84→57 with blocker precedence, decision-brief dialog, responsive layout, and zero browser console errors exercised after `npm run build` with `npm start` |
-| Remote CI | Pending the first pushed commit |
-| Public deployment | Pending Vercel credentials and production workflow run |
+| Remote CI | [CI/CD run 30189494765](https://github.com/kalyanamdewri/shipscope/actions/runs/30189494765) passed the quality and production jobs for commit `fbcc27a` |
+| Public deployment | [shipscope-eight.vercel.app](https://shipscope-eight.vercel.app) was deployed by that workflow and passed its public HTTP smoke test |
 
 ### Human sign-off before submission
 
@@ -49,7 +49,7 @@ The candidate should personally:
 - confirm the public URL serves the same commit shown in the repository;
 - replace every documentation placeholder and verify every shared link.
 
-Until those steps are performed, this document does not claim that human sign-off is complete.
+The automated and browser evidence above is complete. The candidate retains responsibility for personally reviewing the final commit and explaining the product, scoring policy, tradeoffs, and deployment path during evaluation.
 
 ## Accountability
 
